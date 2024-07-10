@@ -1,5 +1,4 @@
-<img src="images/BEHAV3D_TP_logo_nobg.png" width="300"/>
-
+<img src="https://github.com/imAIgene-Dream3D/BEHAV3D_Tumor_Profiler/tree/main/images/BEHAV3D_TP_logo_nobg.png" width="300"/>
 
 
 # Introduction
