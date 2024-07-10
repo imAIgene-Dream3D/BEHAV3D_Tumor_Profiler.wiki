@@ -1,6 +1,3 @@
-<img src="https://github.com/imAIgene-Dream3D/BEHAV3D_Tumor_Profiler/tree/main/images/BEHAV3D_TP_logo_nobg.png" width="300"/>
-
-
 # Introduction
 
 Welcome to the BEHAV3D Tumor Profiler Demo. Here you can find a demo
