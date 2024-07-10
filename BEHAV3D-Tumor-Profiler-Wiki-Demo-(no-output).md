@@ -21,9 +21,9 @@ Firstly all the necessary libraries must be installed
 
 <details>
 
-<summary>**Which libraries do I need?**</summary>
+<summary>Which libraries do I need?</summary>
 
-\
+
 
 ```{r}
 library(dplyr)
@@ -89,8 +89,8 @@ These are the features to be uploaded:
 - `Time`
 
 <details>
-<summary>**How does input data look like?**</summary>
-\
+<summary>How does input data look like?</summary>
+
 The data is outputed by softwares like Imaris in a `.csv` format. 
 
 For example, a **Tumor cells 2430F11 CL1_1 displacement** file would look like this (Each row represents a single cell track):
@@ -128,9 +128,9 @@ Profiler:
 
 <details>
 
-<summary>**Data import**</summary>
+<summary>Data import</summary>
 
-\
+
 We need to import the dataset and classifying the information into
 distinct dataframes\
 Create a reading function, that reads input from Imaris software:\
@@ -143,16 +143,15 @@ Create a reading function, that reads input from Imaris software:\
   }
 ```
 
-\
+
 Now we can import the datafiles of interest. We are basically extracting
 the information from `.csv` files and creating the corresponding
 dataframes
 
 <details>
 
-<summary>**Tumor cells information**</summary>
+<summary>Tumor cells information</summary>
 
-\
 
 ```{r}
 ## set directory where csv files are located
@@ -243,18 +242,18 @@ dataframes
   disp_csv$ID2 <- with(disp_csv, interaction(ID, ranks))
 ```
 
-\
 
 </details>
 
-\
 
 <details>
 
-<summary>**Blood vessel (BV) information**</summary>
+<summary>Blood vessel (BV) information</summary>
 
-\
+
  Firstly, we create the dataframe containing the statistics of interest\ 
+
+
 ```{r}
 detach(package:plyr)
   
@@ -301,7 +300,10 @@ detach(package:plyr)
   g
 
 ```
-\Then, the Blood Vessel information is extracted:\
+
+
+Then, the Blood Vessel information is extracted:
+
 
 ```{r eval=FALSE}
 ###Import BLOOD VESSELS stats (does not exist for all tracked positions so needs to be processed separtely.)
@@ -351,13 +353,13 @@ detach(package:plyr)
 
 </details>
 
-\
+
 
 <details>
 
-<summary>**SR101 information**</summary>
+<summary>SR101 information</summary>
 
-\
+
 
 ```{r}
 library(plyr)
@@ -424,17 +426,17 @@ library(plyr)
   master_SR101$Time<-round(master_SR101$Time, digits=2)
 ```
 
-\
+
 
 </details>
 
-\
+
 
 <details>
 
-<summary>**Microglia (MG) information**</summary>
+<summary>Microglia (MG) information</summary>
 
-\
+
 
 ```{r}
 ##import MG cells for the populations that have them
@@ -504,17 +506,19 @@ library(plyr)
 </details>
 </details>
 
-\
+
 
 #### Pre-processing
 
 Now we need to join the information from all of the sources into a single dataframe
-\
+
 
 <details>
-  <summary>Interactions between cells</summary>\
+  <summary>Interactions between cells</summary>
   
-  We first calulate the interactions between the nearest cells:\
+
+  We first calulate the interactions between the nearest cells:
+
 
 ```{r}
 ### test that tracks imported are fine:
@@ -577,7 +581,9 @@ Now we need to join the information from all of the sources into a single datafr
 #### For the SR101 and MG datasets, we separately find the distance to tumor cells 
 
 <details>
-  <summary>For SR101</summary>\
+  <summary>For SR101</summary>
+
+
 ```{r}
 ##For SR101
   master_distance_SR101<-subset(master_distance, mouse %in% unique(master_SR101$mouse))
@@ -635,12 +641,13 @@ Now we need to join the information from all of the sources into a single datafr
   
   p
 ```
-\
+
 </details>
-\
+
 
 <details>
-  <summary>For MG</summary>\
+  <summary>For MG</summary>
+
 
 ```{r}
 ##For MG
@@ -699,7 +706,7 @@ Now we need to join the information from all of the sources into a single datafr
   
   p
 ```
-\
+
 </details>
 
 
@@ -777,9 +784,9 @@ Time of interest selection and substitution of NA values:
   
   p1
 ```
-\
+
 Then, metadata information is added to the analysis:
-\
+
 
 ```{r}
 ### add metadata info
@@ -809,54 +816,59 @@ Then, metadata information is added to the analysis:
 ```
 
 </details>
-\
+
 **Finally, the generated dataframes are exported to use as Checkpoints when repeating the analysis:**
 
 
 Set working directory to export dataframes
-\
+
+
 ```{r eval=FALSE}
 setwd("D:/BEHAV3D_Tumor_Profiler/results/rds")
 ```
-\
+
 All imported information:
-\
+
 
 ```{r eval=FALSE}
 saveRDS(master_distance, "master_distance.rds")
 ```
-\
+
 Time of interest subset information:
-\
+
+
 ```{r eval=FALSE}
 saveRDS(master_cor,"master_cor.rds")
 ```
-\
+
 Microglia information:
-\
+
+
 ```{r eval=FALSE}
 saveRDS(master_distance_MG,"master_distance_MG.rds")
 ```
-\
+
 SR101 information:
-\
+
+
 ```{r eval=FALSE}
 saveRDS(master_distance_SR101,"master_distance_SR101.rds")
 
 ```
-\
+
 Blood Vessel information:
-\
+
+
 ```{r eval=FALSE}
 saveRDS(BV_df_sum,"BV_df_sum.rds")
 ```
-\
+
 
 ### 2. You can continue with a previously started analysis using the `.rds` files obtained.
 
 If the RDS files are in the working directory, the BEHAV3D Tumor
 Profiler script will skip the data input and initial pre-processing, by
-using the provided `.rds` files.\
+using the provided `.rds` files.
 
 ```{r}
   setwd("D:/BEHAV3D_Tumor_Profiler/results")
@@ -882,9 +894,9 @@ master_cor2<-master_cor %>%
   group_by(Track2) %>%arrange(Time)%>%mutate(Time2 = Time - dplyr::first(Time))
 ggplot(master_cor2,aes(Time2))+geom_histogram()+facet_wrap(.~ position)
 ```
-\
+
 This plot shows a summary of the imported tracks for each position and time
-\
+
 
 ```{r}
 max_time<-master_cor2%>%group_by(position)%>%summarise(max_Time=max(Time2))
@@ -904,9 +916,9 @@ subtrack_length<-master_cor2%>%group_by(Track2, position)%>%
   ungroup()
 hist(subtrack_length$n)
 ```
-\
+
 This histogram shows the track length across all tracks, so the most common track length can be selected
-\
+
 
 ```{r}
 freq_n <- as.numeric(which.max(table(subtrack_length$n))) # Most frequent n
@@ -914,9 +926,10 @@ subtrack_length<-subtrack_length%>%filter(n==freq_n)  # we need to automate this
 #Now we only keep these subtracks that have the same length:
 master_cor2<-subset(master_cor2, Track2%in%subtrack_length$Track2)
 ```
-\
+
 Plot the unique tracks for each position using the tumor distance as color label:
-\
+
+
 ```{r}
 ### create a parameter for distance to tumor core
 master_cor2<-master_cor2 %>% 
@@ -932,9 +945,9 @@ g<-ggplot(master_M4_test)+geom_path(aes(x, y, group=Track2, colour=dist_tumor), 
 g<-g + theme(legend.position = "none")+scale_colour_gradient2(low = "blue", mid = "grey" , high = "red") +facet_wrap(.~position)
 g
 ```
-\
+
 Number of unqiue tracks that are processed:
-\
+
 
 ```{r}
 length(unique(master_cor2$Track2))
@@ -971,7 +984,9 @@ master_norm[ , skewed_variables] <- log1p(master_norm[ , skewed_variables])
 
 ## PCA analysis
 
-We performa a PCA dimensionality reduction to prepare for the multivariate analysis\
+We performa a PCA dimensionality reduction to prepare for the multivariate analysis
+
+
 ```{r}
 ### perfrom PCA on the factors I want to use
 master_scaled<-master_norm[c(column_names2)]%>%mutate(across(everything(), scale))%>%ungroup() ##first scale
@@ -985,9 +1000,10 @@ master_pca2<-master_pca[["x"]] ##select only PC
 ## Make an option of running completely unsupervised (only include the pca) and semi-supervised learning here
 master_pca3<-data.frame(master_norm[,c(2)],master_pca2[,c(1:3)]) ### take only first 3 components since they explain most variation
 ```
-\
+
 Choose between an unsupervised or a semi-supervised approach. The semi-supervised approach introduces the distance to tumor variable in the analysis
-\
+
+
 ```{r}
 Analysis <- "Semi-supervised" # @param ["Semi-supervised", "Unsupervised"]
 
@@ -999,9 +1015,10 @@ if (Analysis == "Semi-supervised"){
 }
 ```
 
-\
+
 Plot the PCA information:
-\
+
+
 ```{r}
 pcaCharts <- function(x) {
   x.var <- x$sdev ^ 2
@@ -1047,7 +1064,7 @@ The optional modules are already including the necessary sections for module 1 t
 
 
 <details>
-<summary>**Click to expand the Heterogeneity module**</summary>
+<summary>Click to expand the Heterogeneity module</summary>
 
 
 ### Dynamic Time Warping
@@ -1055,7 +1072,8 @@ The optional modules are already including the necessary sections for module 1 t
 Dynamic Time Warping (DTW) is an algorithm used to measure similarity between two time series by aligning them in a way that minimizes the distance between corresponding points. It is particularly useful for comparing time series that may vary in speed or timing, like on this case.
 
 If the `matrix_distmat.rds` file exists, it will skip the DTW analysis time, as it has been run previously. Else, it will run normally and generate the file at the end.
-\
+
+
 ```{r}
 ###MULTIVARIATE
 list_master_pca <- split(master_pca3[,-c(1)],master_pca3$Track2) ## split into list
@@ -1103,9 +1121,11 @@ umap_dist<- umap(matrix_distmat,n_components=2,input="dist",init = "random",
 umap_1 <- as.data.frame(umap_dist$`layout`) 
 #scatter3Drgl(umap_1$V1, umap_1$V2, umap_1$V3)
 ```
-\
+
+
 Plot of the raw UMAP
-\
+
+
 ```{r}
 plot(umap_dist$`layout`, # Plot the result
      col=rgb(0,0,0,alpha=0.1), 
@@ -1113,7 +1133,7 @@ plot(umap_dist$`layout`, # Plot the result
      asp=0.4, xlab="UMAP 1", ylab="UMAP 2",
      main="Raw UMAP")
 ```
-\
+
 Here, we determine the number of clusters for the analysis. (`n_cluster`)
 
 ```{r}
@@ -1131,9 +1151,10 @@ umap_3 <- cbind(hierarchical_clusters, umap_2)
 
 colnames(umap_3)[1]<- "cluster2"
 ```
-\
+
 Here. we can obtain different UMAP representations, providing our color palette
-\
+
+
 ```{r}
 ##plot
 
@@ -1152,9 +1173,9 @@ ggplot(umap_3, aes(x=V1, y=V2, color=as.factor(cluster2))) +
   theme(axis.text.x=element_blank(),
         axis.text.y=element_blank())+theme(aspect.ratio=1)
 ```
-\
+
 UMAP positions colored by large-scale regions
-\
+
 
 ```{r, fig.width=16, fig.height=12}
 ggplot(umap_3, aes(x=V1, y=V2, color=as.factor(class))) +  
@@ -1165,9 +1186,9 @@ ggplot(umap_3, aes(x=V1, y=V2, color=as.factor(class))) +
   theme(axis.text.x=element_blank(),
         axis.text.y=element_blank())+theme(aspect.ratio=1)+facet_wrap(mouse~position)
 ```
-\
+
 UMAP colored by large-scale regions
-\
+
 
 ```{r}
 ggplot(umap_3, aes(x=V1, y=V2, color=as.factor(class))) +  
@@ -1209,9 +1230,10 @@ master_class_sum<-master_class_sum[!is.na(master_class_sum$cluster2),]
 saveRDS(master_class_sum,"master_class_sum.rds")
 write.csv(master_class_sum,"master_class_sum.csv")
 ```
-\
+
+
 And here is the resulting plot:
-\
+
 
 ```{r, fig.width=8, fig.height=6}
 ggplot(master_class_sum, mapping=aes(x=V1, y=V2, color=movement)) +  
@@ -1261,7 +1283,7 @@ heat_m<-pheatmap(df, clustering_method = "complete", cluster_cols=F,cluster_rows
 df_cl_features<-df[,c("displacement2",     "speed", "max_speed", "displacement_delta" ,  "displacement_length", "persistance", "movement")]
 rownames(df_cl_features)<-rownames(df)
 ```
-\
+
 And a heatmap of the features used for clustering:
 
 ```{r}
@@ -1269,9 +1291,9 @@ pheatmap(df_cl_features, clustering_method = "complete", cluster_cols=F,cluster_
                  treeheight_row = 0, treeheight_col = 0,fontsize = 8,na_col = "grey50", main="Features used for clustering",
                  angle_col = 90,color = colorRampPalette(c("deepskyblue1", "grey95", "deeppink2"))(50))
 ```
-\
+
 We also print tha Cluster movement data (towards or away from the tumor):
-\
+
 
 ```{r}
 print(Cluster_movement)  #3 per cluster we can see the direction
@@ -1280,7 +1302,8 @@ print(Cluster_movement)  #3 per cluster we can see the direction
 ### Movement within UMAP Clusters
 
 Plots the clusters according to direction and other relevant features
-\
+
+
 ```{r}
 ## Movement within the clusters in UMAP
 
@@ -1297,9 +1320,10 @@ df1 <- df1 %>%
   mutate(cluster2 = factor(cluster2, levels = unique(cluster2)))
 ##set first order clusters based on the heatmap:
 ```
-\
+
+
 UMAP representation with the behavioral clusters:
-\
+
 
 ```{r}
 ggplot(master_class_sum, aes(x = V1, y = V2, color = as.factor(cluster2))) +  
@@ -1313,9 +1337,9 @@ ggplot(master_class_sum, aes(x = V1, y = V2, color = as.factor(cluster2))) +
         axis.text.y = element_blank(),
         aspect.ratio = 1)
 ```
-\
+
 UMAP representation with the behavioral clusters among mice:
-\
+
 ```{r}
 ggplot(umap_3, aes(x=V1, y=V2, color=as.factor(cluster2))) +  
   geom_point(size=1, alpha=0.8) + labs(color="cluster")+
@@ -1325,9 +1349,9 @@ ggplot(umap_3, aes(x=V1, y=V2, color=as.factor(cluster2))) +
   theme(axis.text.x=element_blank(),
         axis.text.y=element_blank())+theme(aspect.ratio=1)+facet_wrap(mouse~.)
 ```
-\
+
 UMAP representation with the localization bistribution of each track:
-\
+
 
 ```{r}
 ggplot(master_class_sum, mapping=aes(x=V1, y=V2, color=distance_to_tumor)) +  
@@ -1339,9 +1363,9 @@ ggplot(master_class_sum, mapping=aes(x=V1, y=V2, color=distance_to_tumor)) +
         axis.text.y=element_blank())+theme(aspect.ratio=1)+
   scale_color_gradientn(colours = rev(RColorBrewer::brewer.pal(4, "Spectral")))
 ```
-\
+
 UMAP representation with the raw movement of each track:
-\
+
 
 ```{r}
 ggplot(master_class_sum, mapping=aes(x=V1, y=V2, color=movement)) +  
@@ -1354,9 +1378,10 @@ ggplot(master_class_sum, mapping=aes(x=V1, y=V2, color=movement)) +
   scale_color_gradientn(colours = rev(RColorBrewer::brewer.pal(4, "Spectral")))
 ```
 
-\
+
 UMAP representation with the speed distribution of each track:
-\
+
+
 ```{r}
 ggplot(master_class_sum, mapping=aes(x=V1, y=V2, color=speed)) +  
   geom_point(size=2, alpha=0.6) +
@@ -1367,9 +1392,9 @@ ggplot(master_class_sum, mapping=aes(x=V1, y=V2, color=speed)) +
         axis.text.y=element_blank())+theme(aspect.ratio=1)+
   scale_color_gradientn(colours = rev(RColorBrewer::brewer.pal(4, "Spectral")))
 ```
-\
+
 UMAP representation with the squared displacement disitribution of each track:
-\
+
 
 ```{r}
 ggplot(master_class_sum, mapping=aes(x=V1, y=V2, color=disp2)) +  
@@ -1381,9 +1406,9 @@ ggplot(master_class_sum, mapping=aes(x=V1, y=V2, color=disp2)) +
         axis.text.y=element_blank())+theme(aspect.ratio=1)+
   scale_color_gradientn(colours = rev(RColorBrewer::brewer.pal(4, "Spectral")))
 ```
-\
+
 UMAP representation with the displacement length of each track:
-\
+
 
 ```{r}
 ggplot(master_class_sum, mapping=aes(x=V1, y=V2, color=disp_l)) +  
@@ -1399,7 +1424,8 @@ ggplot(master_class_sum, mapping=aes(x=V1, y=V2, color=disp_l)) +
 ### Cluster distibution 
 
 Provides a pie chart of the cluster distribution along the mice experiments
-\
+
+
 ```{r}
 ### plot enrichment on edge and core:
 Number_cell_exp<-umap_3%>%group_by(position,class,mouse)%>%
@@ -1413,9 +1439,10 @@ Percentage_clus_2$cluster2<-as.factor(Percentage_clus_2$cluster2)
 Percentage_clus_2$cluster2<- factor(Percentage_clus_2$cluster2, levels = levels(df1$cluster2))
 ```
 
-\
+
 Behavioral cluster distribution in each mouse
-\
+
+
 ```{r}
 Per2<-ggplot(Percentage_clus_2, aes(fill=as.factor(cluster2), y=percentage, x="")) + 
   geom_bar( stat="identity", position="fill", width = 0.5)+ coord_flip()+ scale_y_reverse()
@@ -1423,9 +1450,9 @@ Per2 <- Per2 + facet_grid(.~mouse)
 Per2<-Per2+theme_void()+  scale_fill_manual(values=mypalette_1)+theme(strip.text.x = element_text(size = 8, angle = 90))
 Per2
 ```
-\
+
 Mouse distribution in eacch behavioral cluster
-\
+
 
 ```{r}
 Per4<-ggplot(Percentage_clus_2, aes(fill=as.factor(mouse), y=percentage, x="")) + 
@@ -1554,11 +1581,11 @@ a_BV_sd <- aov(BV_sd ~ cluster2, data= subset(master_class_sum2, !is.na(BV_min))
 ```
 </details>
 
-\
+
 <details>
 
 <summary>See Statistical Information</summary>
-\
+
 Statistical information based on ANOVA and Tukey's HSD (Honestly Significant Difference) test:
 
 - Speed
@@ -1643,7 +1670,7 @@ summary(a_BV_sd)
 TukeyHSD(a_BV_sd)
 ```
 </details>
-\
+
 The output in this section shows a boxplot for each feature in each behavioral cluster
 
 - Speed
@@ -1719,7 +1746,7 @@ p_BV_sd
 ### Backprojection
 
 Select a position of interest to save `.txt` information about the specified position of interest in a `.txt` file. 
-\
+
 This code section uses the `master_distance.rds` file generated in the File Import section
 ```{r}
 
@@ -1797,14 +1824,15 @@ g_track_int2
 ## 1 + 2. Large-scale phenotyping Module
 
 <details>
-<summary>**Click to expand the Large-scale phenotyping module**</summary>
+<summary>Click to expand the Large-scale phenotyping module</summary>
 
 ### Dynamic Time Warping
 
 Dynamic Time Warping (DTW) is an algorithm used to measure similarity between two time series by aligning them in a way that minimizes the distance between corresponding points. It is particularly useful for comparing time series that may vary in speed or timing, like on this case.
 
 If the `matrix_distmat.rds` file exists, it will skip the DTW analysis time, as it has been run previously. Else, it will run normally and generate the file at the end.
-\
+
+
 ```{r}
 ###MULTIVARIATE
 list_master_pca <- split(master_pca3[,-c(1)],master_pca3$Track2) ## split into list
@@ -1854,7 +1882,7 @@ umap_1 <- as.data.frame(umap_dist$`layout`)
 ```
 
 Here, we can see the Raw UMAP plot:
-\
+
 ```{r}
 plot(umap_dist$`layout`, # Plot the result
      col=rgb(0,0,0,alpha=0.1), 
@@ -1862,7 +1890,7 @@ plot(umap_dist$`layout`, # Plot the result
      asp=0.4, xlab="UMAP 1", ylab="UMAP 2",
      main="Raw UMAP")
 ```
-\
+
 Here we determine the number of clusters for the analysis. (`n_cluster`)
 
 ```{r}
@@ -1882,9 +1910,10 @@ umap_3 <- cbind(hierarchical_clusters, umap_2)
 colnames(umap_3)[1]<- "cluster2"
 
 ```
-\
+
+
 UMAP positions colored by large-scale regions
-\
+
 
 ```{r, fig.width=16, fig.height=12}
 ggplot(umap_3, aes(x=V1, y=V2, color=as.factor(class))) +  
@@ -1895,9 +1924,10 @@ ggplot(umap_3, aes(x=V1, y=V2, color=as.factor(class))) +
   theme(axis.text.x=element_blank(),
         axis.text.y=element_blank())+theme(aspect.ratio=1)+facet_wrap(mouse~position)
 ```
-\
+
+
 UMAP colored by large-scale regions
-\
+
 
 ```{r}
 ggplot(umap_3, aes(x=V1, y=V2, color=as.factor(class))) +  
@@ -2021,9 +2051,11 @@ Per1 <- Per1 + facet_grid(class~mouse)
 Per1<-Per1+theme_void()+ scale_fill_manual(values=mypalette_1)+theme(strip.text.x = element_text(size = 8, angle = 90))
 Per1
 ```
-\
+
+
 - Behavioral cluster distribution in large-scale regions
-\
+
+
 ```{r}
 Per3<-ggplot(Percentage_clus_2, aes(fill=as.factor(cluster2), y=percentage, x="")) + 
   geom_bar( stat="identity", position="fill", width = 0.5)+ coord_flip()+ scale_y_reverse()
@@ -2036,7 +2068,7 @@ Per3
 ### Large-scale regions' statistics
 
 This section provides boxplot information about features in different large-scale regions
-\
+
 <details>
 <summary>Show code</summary>
 
@@ -2087,15 +2119,16 @@ for (cluster in unique(Percentage_clus_2$cluster2)) {
 
 
 Display the results dataframe:
-\
+
 
 ```{r}
 # Display the results dataframe
 print(results_df)
 ```
-\
+
 Plot the statistics in large-scale regions (environmental clusters)
-\
+
+
 ```{r}
 plots_list
 ```
@@ -2291,9 +2324,10 @@ summary(a_class_BV_mean)
 TukeyHSD(a_class_BV_mean)
 ```
 
-\
+
 Statistical information based on correlation test between position relative to the tumor and amount of MG:
-\
+
+
 ```{r}
 cor_18
 ```
@@ -2367,7 +2401,7 @@ p_class_BV_mean
 ## 1 + 3. Small-scale phenotyping Module
 
 <details>
-<summary>**Click to expand the Small-scale phenotyping module**</summary>
+<summary>Click to expand the Small-scale phenotyping module</summary>
 
 
 ### Dynamic Time Warping
@@ -2375,7 +2409,7 @@ p_class_BV_mean
 Dynamic Time Warping (DTW) is an algorithm used to measure similarity between two time series by aligning them in a way that minimizes the distance between corresponding points. It is particularly useful for comparing time series that may vary in speed or timing, like on this case.
 
 If the `matrix_distmat.rds` file exists, it will skip the DTW analysis time, as it has been run previously. Else, it will run normally and generate the file at the end.
-\
+
 
 ```{r}
 ###MULTIVARIATE
@@ -2422,7 +2456,8 @@ However, in this module, the output of the UMAP is not relevant, as it does not 
 <details>
 
 <summary>Show code</summary>
-\
+
+
 ```{r}
 # Adjust parameters according to the characteristics of the experiment
 umap_dist<- umap(matrix_distmat,n_components=2,input="dist",init = "random", 
@@ -2470,6 +2505,7 @@ master_class_sum<-master_class_sum[!is.na(master_class_sum$cluster2),]
 saveRDS(master_class_sum,"master_class_sum.rds")
 write.csv(master_class_sum,"master_class_sum.csv")
 ```
+
 </details>
 
 ### Heatmap
@@ -2497,9 +2533,10 @@ df<-df[order(match(rownames(df), Cluster_movement$cluster2)), , drop = FALSE]%>%
 df<-as.data.frame(df)
 rownames(df)<-Cluster_movement$cluster2
 ```
-\
+
 Heatmap of all the included features:
-\
+
+
 ```{r}
 heat_m<-pheatmap(df, clustering_method = "complete", cluster_cols=F,cluster_rows=F,cellwidth=20, cellheight=20,
                  treeheight_row = 0, treeheight_col = 0,fontsize = 8,na_col = "grey50", main=" All features",
@@ -2508,9 +2545,9 @@ heat_m<-pheatmap(df, clustering_method = "complete", cluster_cols=F,cluster_rows
 df_other_features<-df[,!colnames(df)%in%c("displacement2", "speed", "max_speed", "displacement_delta" ,  "displacement_length", "persistance", "movement")]
 rownames(df_other_features)<-rownames(df)
 ```
-\
+
 Heatmap of the small-scale features:
-\
+
 
 ```{r}
 pheatmap(df_other_features, clustering_method = "complete", cluster_cols=F,cluster_rows=F,cellwidth=20, cellheight=20,
@@ -2521,7 +2558,7 @@ pheatmap(df_other_features, clustering_method = "complete", cluster_cols=F,clust
 ### Movement within UMAP Clusters
 
 Plots the behavioral clusters according to relevant small-scale features
-\
+
 
 ```{r}
 ## plot clusters giving them a color according to direction
@@ -2753,11 +2790,11 @@ a_BV_sd <- aov(BV_sd ~ cluster2, data= subset(master_class_sum2, !is.na(BV_min))
 ```
 </details>
 
-\
+
 <details>
 
 <summary>See Statistical Information</summary>
-\
+
 Statistical information based on ANOVA and Tukey's HSD (Honestly Significant Difference) test:
 
 
@@ -2829,7 +2866,7 @@ summary(a_BV_sd)
 TukeyHSD(a_BV_sd)
 ```
 </details>
-\
+
 The output in this section shows a boxplot for each small-scale feature in each behavioral cluster
 
 - Distance to 3 neighbors
@@ -2987,7 +3024,7 @@ cor_18<-cor.test(master_class_sum2$n_MG,master_class_sum2$distance_to_tumor,  me
 <details>
 
 <summary>See Statistical Information</summary>
-\
+
 Statistical information between large-scale regions (environmental clusters) based on ANOVA and Tukey’s HSD (Honestly Significant Difference) test:
 
 
@@ -3039,9 +3076,10 @@ summary(a_class_BV_mean)
 TukeyHSD(a_class_BV_mean)
 ```
 
-\
+
 Statistical information based on correlation test between position relative to the tumor and amount of MG:
-\
+
+
 ```{r}
 cor_18
 ```
@@ -3095,7 +3133,7 @@ p_class_BV_mean
 
 ---
 
-\
+
 <details>
 <summary>Session Information</summary>
 
@@ -3104,7 +3142,7 @@ sessionInfo()
 ```
 
 </details>
-\
+
 
 Thank you for reading the BEHAV3D Tumor Profiler - Guided Tutorial.
 
