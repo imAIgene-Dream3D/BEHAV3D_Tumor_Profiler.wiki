@@ -1,5 +1,5 @@
 
-**For the full html document with output, please click [here](https://github.com/imAIgene-Dream3D/BEHAV3D_Tumor_Profiler/blob/main/BEHAV3D_Tumor_Profiler_demo.html)**
+**For the full html document with output, please click [here](https://github.com/imAIgene-Dream3D/BEHAV3D_Tumor_Profiler/blob/main/BEHAV3D_Tumor_Profiler_demo.html) and download the `html` file**
 
 # Introduction
 
