@@ -2161,8 +2161,8 @@ p_class_movement <- ggplot(master_class_sum2,aes(x=as.factor(class) , y=movement
 
 a_class_movement <- aov(movement ~ class, data=master_class_sum2) 
 
-
 ```
+
 </details>
 
 <details>
@@ -2212,6 +2212,9 @@ p_class_disp2
 ```{r}
 p_class_movement
 ```
+
+</details>
+
 --- 
 
 ## 1 + 3. Small-scale phenotyping Module
