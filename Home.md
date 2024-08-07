@@ -1036,10 +1036,10 @@ The BEHAV3D Tumor Profiler is divided in three distinct modules:
 Optional modules:
 
 **2. Large-scale phenotyping module**
-- Performs large-scale TME phenotyping and identifies regions with a specific cellular composition and architecture within the TME of intravitally imaged tumors
+- Unifies large-scale TME phenotyping with tumor cell behavioral profiling of intravitally imaged tumors.
 
 **3. Small-scale phenotyping module**
-- Further refines TME phenotyping to better understand tumor cell behavior
+- Further refines TME phenotyping in a small-scale to better understand tumor cell behavior and the influence of TME in tumor cells
 
 The optional modules are already including the necessary sections for module 1 to allow for an easy run. 
 
