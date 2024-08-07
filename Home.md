@@ -1041,7 +1041,7 @@ Optional modules:
 **3. Small-scale phenotyping module**
 - Further refines TME phenotyping in a small-scale to better understand tumor cell behavior and the influence of TME in tumor cells
 
-The optional modules are already including the necessary sections for module 1 to allow for an easy run. 
+The optional modules are already including the necessary sections from module 1 to allow for an easy run. 
 
 
 *Modules are collapsed to facilitate navigation. Please unscroll the modules you would like to check*
