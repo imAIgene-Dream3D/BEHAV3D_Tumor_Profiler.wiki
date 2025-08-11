@@ -10,7 +10,7 @@ of the outputs can provide.\
 Tu run the pipeline for yourself, please refer to the [Github
 page](https://github.com/AlievaRios/BEHAV3D_Tumor_Profiler), where you
 can find a wider explanation of the pipeline, as well as the [Google
-Colab](https://colab.research.google.com/drive/1JI7ysqFf3tvdi6Df4YUsSZ8RbuXw8wba?authuser=3&hl=en#scrollTo=Q3roX4QRD5yc)
+Colab](https://colab.research.google.com/drive/1JI7ysqFf3tvdi6Df4YUsSZ8RbuXw8wba)
 and R script versions.
 
 
