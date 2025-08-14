@@ -14,7 +14,11 @@ Colab](https://colab.research.google.com/drive/1JI7ysqFf3tvdi6Df4YUsSZ8RbuXw8wba
 and R script versions.
 
 
-[![Open Colab notebook](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1JI7ysqFf3tvdi6Df4YUsSZ8RbuXw8wba?authuser=3&hl=en#scrollTo=Q3roX4QRD5yc)
+*Imaris import pipeline*
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1JI7ysqFf3tvdi6Df4YUsSZ8RbuXw8wba?usp=sharing)
+
+*Fiji import pipeline*
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1h1tiRKPSTLg-3q4J9ucMiG0PVLR7fsec?usp=sharing)
 
 
 Firstly all the necessary libraries must be installed
